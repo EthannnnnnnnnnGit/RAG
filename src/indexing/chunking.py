@@ -14,10 +14,51 @@ class PythonChunking:
             try:
                 with open(file, "r") as f:
                     data = f.read()
-                self.data.update({"path": file, "text": data})
+                self.data.update({file: data})
             except OSError:
                 continue
-        for data in self.splitter.create_documents(
-            [list(self.data.values())[1]]
-        ):
-            print(data)
+        self.chunks = self.splitter.create_documents(
+            list(self.data.values())
+        )
+
+
+class MarkdownChunking:
+    def __init__(self, files, chunk_size) -> None:
+        self.files = files
+        self.splitter = RecursiveCharacterTextSplitter.from_language(
+            language=Language.MARKDOWN, chunk_size=chunk_size, chunk_overlap=0
+        )
+
+    def read_files(self):
+        self.data = dict()
+        for file in self.files:
+            try:
+                with open(file, "r") as f:
+                    data = f.read()
+                self.data.update({file: data})
+            except OSError:
+                continue
+        self.chunks = self.splitter.create_documents(
+            list(self.data.values())
+        )
+
+
+class TextChunking:
+    def __init__(self, files, chunk_size) -> None:
+        self.files = files
+        self.splitter = RecursiveCharacterTextSplitter(
+            chunk_size=chunk_size, chunk_overlap=0
+        )
+
+    def read_files(self):
+        self.data = dict()
+        for file in self.files:
+            try:
+                with open(file, "r") as f:
+                    data = f.read()
+                self.data.update({file: data})
+            except OSError:
+                continue
+        self.chunks = self.splitter.create_documents(
+            list(self.data.values())
+        )

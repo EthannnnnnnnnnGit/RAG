@@ -1,9 +1,12 @@
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 import BM25
+import time
 
 
-text = "Hello my name is Yoo. I am the goat."
-splitter = RecursiveCharacterTextSplitter(chunk_size=10, chunk_overlap=0)
+text = "if True: return (None)"
+splitter = RecursiveCharacterTextSplitter(chunk_size=6, chunk_overlap=0)
 chunks = splitter.split_text(text)
 retrieval = BM25.index(chunks)
-print(retrieval.search(["hello"], k=1))
+start = time.time()
+print(retrieval.search(["True"], k=6))
+print(time.time() - start)
