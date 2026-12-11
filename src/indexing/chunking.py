@@ -1,5 +1,5 @@
 from langchain_text_splitters import Language, RecursiveCharacterTextSplitter
-import re
+# import re
 
 
 class PythonChunking:
@@ -71,10 +71,17 @@ class Chunking():
 
     def chunking(self, text: str, seperators: list[str]):
         finished = False
-        chunks = [text]
-        while finished:
+        chunks: list[tuple[str, int]] = [(text, 0)]
+        while not finished:
+            finished = True
+            lst_chunk = []
             for chunk in chunks:
-                self.check_chunk(chunk)
+                modify = self.check_chunk(chunk)
+                finished |= modify
+                if modify:
+                    lst_chunk.append(self.split_chunk())
+                else:
+                    lst_chunk.append(chunk)
 
-    def check_check(self, chunk: str) -> ...:
+    def check_chunk(self, chunk: str) -> bool:
         ...

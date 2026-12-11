@@ -67,6 +67,10 @@ class Retrieval:
         for i, word in enumerate(words):
             if chunk.words.get(word):
                 occur = chunk.words[word]
-                idf = np.log((((self.len - self.nb_docs[i] + 0.5) / (self.nb_docs[i] + 0.5)) + 1))
-                score += idf * ((occur * (self.k1 + 1)) / ((occur + self.k1) * (1 - self.b + self.b * (chunk_len / self.avrg))))
+                idf = np.log((((self.len - self.nb_docs[i] + 0.5) /
+                               (self.nb_docs[i] + 0.5)) + 1))
+                score += idf * ((occur * (self.k1 + 1)) /
+                                ((occur + self.k1) *
+                                 (1 - self.b + self.b *
+                                  (chunk_len / self.avrg))))
         return score
